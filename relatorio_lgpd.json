@@ -1,0 +1,52 @@
+{
+  "projeto": "Sprint 2 - Microsoft Presidio + LGPD aplicado ao Log MikroTik",
+  "equipe": [
+    "Cristian",
+    "Daniel",
+    "Marco",
+    "Pedro",
+    "William"
+  ],
+  "data_processamento": "2026-04-08T19:56:10.768745",
+  "arquivos": {
+    "entrada": "mikrotik_router_log.log",
+    "saida_anonimizado": "log_anonimizado.log",
+    "relatorio": "relatorio_lgpd.json"
+  },
+  "configuracao_usada": {
+    "metodo_anonimizacao_ip": "hash",
+    "metodo_anonimizacao_mac": "mascara",
+    "limite_linhas": "sem limite (arquivo completo)"
+  },
+  "estatisticas": {
+    "total_linhas_processadas": 738846,
+    "linhas_com_dados_sensiveis": 295637,
+    "percentual_sensivel": "40.01%",
+    "tempo_processamento_segundos": 214.0,
+    "linhas_por_segundo": 3452.0
+  },
+  "ocorrencias_por_entidade": {
+    "IP_ADDRESS": 258688,
+    "MAC_ADDRESS": 148120,
+    "TENTATIVA_LOGIN_FALHA": 36693,
+    "USUARIO_LOGIN": 36949
+  },
+  "alinhamento_lgpd": {
+    "Art_6_III_Minimizacao": {
+      "descricao": "Finalidade - coleta limitada ao necessario",
+      "aplicacao": "IPs e MACs removidos/hasheados, preservando apenas eventos de auditoria"
+    },
+    "Art_6_VII_Seguranca": {
+      "descricao": "Medidas tecnicas de protecao",
+      "aplicacao": "Hash SHA-256 aplicado nos IPs (metodo configurado: 'hash')"
+    },
+    "Art_6_VIII_Prevencao": {
+      "descricao": "Prevencao de danos ao titular",
+      "aplicacao": "Dados anonimizados antes de qualquer compartilhamento externo"
+    },
+    "Art_6_IX_Nao_Discriminacao": {
+      "descricao": "Nao utilizacao para fins discriminatorios",
+      "aplicacao": "Combinacao IP+MAC+horario desfeita pela anonimizacao"
+    }
+  }
+}
